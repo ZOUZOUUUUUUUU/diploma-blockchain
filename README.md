@@ -1,57 +1,116 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# 🎓 DiplomaChain - Blockchain Diploma Management System
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+A decentralized application (DApp) for managing university diplomas on the Ethereum blockchain.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## Features
 
-## Project Overview
+- ✅ Issue digital diplomas on the blockchain
+- ✅ Verify diploma authenticity instantly
+- ✅ Permanent and immutable records
+- ✅ Secure and transparent
+- ✅ Easy-to-use web interface
 
-This example project includes:
+## Technologies Used
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+### Blockchain
+- Solidity 0.8.19
+- Hardhat
+- Ethereum (Sepolia Testnet)
+- OpenZeppelin Contracts
+- Ethers.js
 
-## Usage
+### Frontend
+- React.js
+- React Router
+- MetaMask Integration
 
-### Running Tests
+##  Installation
 
-To run all the tests in the project, execute the following command:
+### Prerequisites
+- Node.js (v20+)
+- MetaMask Browser Extension
+- Git
 
-```shell
-npx hardhat test
+### Setup
+
+1. Clone the repository:
+```bash
+git clone https://github.com/VOTRE_USERNAME/diploma-blockchain.git
+cd diploma-blockchain
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
-
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
+2. Install dependencies:
+```bash
+npm install
+cd frontend
+npm install
+cd ..
 ```
 
-### Make a deployment to Sepolia
-
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
-
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+3. Create `.env` file in the root directory:
+```
+INFURA_API_KEY=your_infura_api_key
+PRIVATE_KEY=your_metamask_private_key
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+4. Compile smart contracts:
+```bash
+npx hardhat compile
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
+5. Deploy to Sepolia testnet:
+```bash
+npx hardhat run scripts/deploy.js --network sepolia
 ```
+
+6. Update contract address in `frontend/src/config.js`
+
+7. Start the frontend:
+```bash
+cd frontend
+npm start
+```
+
+##  Usage
+
+### For Universities
+1. Connect MetaMask wallet
+2. Get authorized by the contract owner
+3. Issue diplomas to students
+
+### For Students
+1. Connect MetaMask wallet
+2. View your diplomas in "My Diplomas"
+3. Share diploma ID for verification
+
+### For Verifiers
+1. Enter diploma ID
+2. Verify authenticity instantly
+3. View all diploma details
+
+##  Smart Contract
+
+**Deployed on Sepolia Testnet:**
+- Contract Address: `0x3f6ae6CEfc8A87CBD1542eEeE037eB08833b2401`
+- [View on Etherscan](https://sepolia.etherscan.io/address/0x3f6ae6CEfc8A87CBD1542eEeE037eB08833b2401)
+
+##  Security
+
+- Only authorized universities can issue diplomas
+- Diplomas are immutable once issued
+- All transactions are transparent on the blockchain
+- Private keys never exposed
+
+##  License
+
+MIT License
+
+##  Author
+
+Your Name - [Your GitHub](https://github.com/VOTRE_USERNAME)
+
+##  Acknowledgments
+
+- OpenZeppelin for secure smart contract libraries
+- Hardhat for development environment
+- Ethereum community
